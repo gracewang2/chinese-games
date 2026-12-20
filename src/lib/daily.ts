@@ -16,3 +16,12 @@ export function formatPuzzleDate(now: Date): string {
     parts.find((part) => part.type === type)?.value.replace("月", "") ?? "";
   return `${get("year")}年${get("month")}月${get("day")}日 ${get("weekday")}`;
 }
+
+// en-CA formats dates as YYYY-MM-DD.
+const keyFormat = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE });
+
+/** The New York date as "2026-12-20", and as a day number that goes up by 1 each day. */
+export function puzzleDay(now: Date): { date: string; day: number } {
+  const date = keyFormat.format(now);
+  return { date, day: Date.parse(`${date}T00:00:00Z`) / 86_400_000 };
+}

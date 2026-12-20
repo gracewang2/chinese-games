@@ -8,6 +8,10 @@
   --ink: #2e2a25;
   --ink-soft: #6b6155;
   --cinnabar: #9e3328;
+  /* Answer tiles: right place, wrong place, not in the line. */
+  --correct: #4d7350;
+  --present: #a8721f;
+  --absent: #857a6b;
 }
 
 @theme inline {
@@ -17,6 +21,9 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-cinnabar: var(--cinnabar);
+  --color-correct: var(--correct);
+  --color-present: var(--present);
+  --color-absent: var(--absent);
   --font-serif:
     "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
     STSong, SimSun, serif;

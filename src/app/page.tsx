@@ -19,7 +19,7 @@ export default function Home() {
           seal={strings.poetry.seal}
           name={strings.poetry.name}
           description={strings.poetry.description}
-          status={strings.comingSoon}
+          status={strings.poetry.play}
         />
       </section>
     </main>

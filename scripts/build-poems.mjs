@@ -69,6 +69,22 @@ function parseFamous(rows) {
   return poems;
 }
 
+/** Reads "poet：title、title" rows into { section: Set of "title poet" }. */
+function parseTitles(rows) {
+  const sections = {};
+  let current = (sections.all = new Set());
+  for (const row of rows) {
+    const heading = row.match(/^\[(.+)\]$/)?.[1];
+    if (heading) {
+      current = sections[heading] = new Set();
+      continue;
+    }
+    const [author, titles] = row.split("：");
+    for (const title of titles.split("、")) current.add(`${title} ${author}`);
+  }
+  return sections;
+}
+
 async function loadSources() {
   const [tang, qian, shuimo, ci] = await Promise.all(
     [
@@ -89,11 +105,8 @@ async function loadSources() {
       pool,
     });
 
-  for (const group of tang.content) {
-    // Long old-style poems are much less widely memorised than 绝句 and 律诗.
-    const pool = /古詩|樂府/.test(group.type) ? "hard" : "medium";
-    for (const p of group.content) add(p.chapter, p.author, "唐", "诗", pool, p.paragraphs);
-  }
+  for (const group of tang.content)
+    for (const p of group.content) add(p.chapter, p.author, "唐", "诗", "hard", p.paragraphs);
   for (const group of qian.content)
     for (const p of group.content) {
       const [, dynasty = "宋", author] = p.author.match(/^(?:（(.+?)）)?(.+)$/);
@@ -103,7 +116,7 @@ async function loadSources() {
       for (const part of parts)
         add(
           part.subchapter ? `${p.chapter}·${part.subchapter}` : p.chapter,
-          author, toSimplified(dynasty), "诗", "medium", part.paragraphs,
+          author, toSimplified(dynasty), "诗", "hard", part.paragraphs,
         );
     }
   for (const p of shuimo) add(p.title, p.author, "唐", "诗", "hard", p.paragraphs);
@@ -153,6 +166,7 @@ function ask(poem, level, phrases, allowed = () => true) {
 
 export async function build() {
   const famous = parseFamous([
+    ...(await dataRows("data/curriculum-poems.txt")),
     ...(await dataRows("data/famous-poems.txt")),
     ...(await dataRows("data/more-poems.txt")),
     ...(await dataRows("data/hongloumeng-poems.txt")),
@@ -166,9 +180,21 @@ export async function build() {
     poem.id = createHash("sha1")
       .update(`${poem.author}|${poem.title}|${poem.lines[0]}`).digest("hex").slice(0, 8);
 
-  const easy = [];
   const problems = [];
-  for (const row of await dataRows("data/easy-lines.txt")) {
+  const name = (poem) => `${poem.title} ${poem.author}`;
+  const curriculum = parseTitles(await dataRows("data/curriculum.txt"));
+  const { 小学: primary, 中学: secondary } = curriculum;
+  const wellKnown = parseTitles(await dataRows("data/medium-poems.txt")).all;
+  const names = new Set(poems.map(name));
+  for (const listed of [...primary, ...secondary, ...wellKnown])
+    if (!names.has(listed)) problems.push(`no poem called ${listed}`);
+  for (const poem of poems) {
+    if (primary.has(name(poem))) poem.pool = "easy";
+    else if (secondary.has(name(poem)) || wellKnown.has(name(poem))) poem.pool = "medium";
+  }
+
+  const famousLines = [];
+  for (const row of await dataRows("data/famous-lines.txt")) {
     const marked = row.match(/\[(.+)\]/)?.[1];
     const text = row.replace(/[[\]]/g, "");
     const matches = poems.filter((p) => p.lines.join("").includes(text));
@@ -176,12 +202,14 @@ export async function build() {
       problems.push(`${text} is in ${matches.length} poems`);
       continue;
     }
-    const made = ask(matches[0], "easy", split(text), (t) => !marked || t === marked);
+    if (matches[0].pool === "easy") continue; // all of its lines are already used
+    const level = secondary.has(name(matches[0])) ? "easy" : "medium";
+    const made = ask(matches[0], level, split(text), (t) => !marked || t === marked);
     if (!made.length) problems.push(`${text} makes no question`);
-    easy.push(...made);
+    famousLines.push(...made);
   }
 
-  const easyAnswers = new Set(easy.map((q) => q.answer));
+  const famousAnswers = new Set(famousLines.map((q) => q.answer));
   const rest = poems.flatMap((poem) => {
     const all = split(poem.lines.join("")).map((p) => p.text);
     const repeated = (t) => all.indexOf(t) !== all.lastIndexOf(t);
@@ -190,7 +218,7 @@ export async function build() {
       if (phrases.length < 2) return [];
       return ask(
         poem, poem.pool, phrases,
-        (t) => typable(t) && !easyAnswers.has(t) && !excluded.has(t) && !repeated(t),
+        (t) => typable(t) && !famousAnswers.has(t) && !excluded.has(t) && !repeated(t),
       ).map((q) => {
         // Long sentences: keep only the phrases around the blank.
         const before = split(q.before).slice(-3);
@@ -201,7 +229,7 @@ export async function build() {
   });
 
   // The same visible text must never have two different answers.
-  const byPrompt = Map.groupBy([...easy, ...rest], (q) => `${q.before}_${q.after}`);
+  const byPrompt = Map.groupBy([...famousLines, ...rest], (q) => `${q.before}_${q.after}`);
   const questions = [...byPrompt.values()]
     .filter((group) => new Set(group.map((q) => q.answer)).size === 1)
     .map((group) => group[0]);
