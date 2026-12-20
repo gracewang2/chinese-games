@@ -3,6 +3,8 @@
 /* Site palette: change colors here and they update everywhere. */
 :root {
   --paper: #f5efe0;
+  --paper-light: #fbf7ec;
+  --line: #d9cdb4;
   --ink: #2e2a25;
   --ink-soft: #6b6155;
   --cinnabar: #9e3328;
@@ -10,6 +12,8 @@
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-paper-light: var(--paper-light);
+  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-cinnabar: var(--cinnabar);
