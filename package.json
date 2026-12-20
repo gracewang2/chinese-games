@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:poems": "node scripts/build-poems.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -20,6 +21,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "opencc-js": "^1.4.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
