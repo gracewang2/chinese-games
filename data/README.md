@@ -4,6 +4,7 @@
 
 - `famous-poems.txt`: famous poems in their textbook wording.
 - `more-poems.txt`: more poems from 先秦 to 近代, so every period is represented.
+- `hongloumeng-poems.txt`: poems from 红楼梦, copied from Chinese Wikisource (public domain).
 - `easy-lines.txt`: the hand-picked lines for 简单 mode.
 - `corrections.txt`: fixes for typos in the downloaded sources.
 - `excluded-lines.txt`: lines with doubtful wording, never used as answers.

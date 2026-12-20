@@ -155,6 +155,7 @@ export async function build() {
   const famous = parseFamous([
     ...(await dataRows("data/famous-poems.txt")),
     ...(await dataRows("data/more-poems.txt")),
+    ...(await dataRows("data/hongloumeng-poems.txt")),
   ]);
   const excluded = new Set(await dataRows("data/excluded-lines.txt"));
   const damaged = new Set(await dataRows("data/excluded-poems.txt"));
