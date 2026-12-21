@@ -41,14 +41,16 @@ export function PoetryGame({ level }: { level: Level }) {
 
 function startingAnswers(set: DailySet, level: Level, isTest: boolean) {
   const saved = isTest ? null : loadProgress(set.date, level);
-  // Ignore saved answers if they belong to a different set of questions.
+  // A finished day stays finished, even if the poem data changed since.
   if (
     saved?.length === set.questions.length &&
-    saved.every((a, i) => a.id === set.questions[i].id)
+    saved.every((a) => a.status !== "playing")
   )
     return saved;
+  // Otherwise keep the answers to questions that are still in today's set.
+  const byId = new Map(saved?.map((a) => [a.id, a]));
   return set.questions.map(
-    ({ id }): Answer => ({ id, guesses: [], status: "playing" }),
+    ({ id }): Answer => byId.get(id) ?? { id, guesses: [], status: "playing" },
   );
 }
 

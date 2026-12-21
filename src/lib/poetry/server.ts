@@ -26,30 +26,34 @@ const byLevel = Object.fromEntries(
 const poemOf = (q: Question) => poems.get(q.poem)!;
 const isHongloumeng = (q: Question) => poemOf(q).author === "曹雪芹";
 
-function clue(q: Question, level: Level): string {
-  if (level === "hard") return "";
+// Every level shows the poet, and the title too unless it would give the answer away.
+function clue(q: Question): string {
   const { title, author, dynasty } = poemOf(q);
   const poet = `${dynasty} · ${author}`;
-  if (level === "medium") return poet;
   const safe = safeTitle(title, q.answer);
   return safe ? `《${safe}》 ${poet}` : poet;
 }
 
-const toPublic = (q: Question, level: Level): PublicQuestion => ({
+const toPublic = (q: Question): PublicQuestion => ({
   id: q.id,
   before: q.before,
   after: q.after,
   length: [...q.answer].length,
-  clue: clue(q, level),
+  clue: clue(q),
 });
 
 /** Today's set, or a set made from `testSeed` in test mode. */
 export function getSet(level: Level, now: Date, testSeed?: string): DailySet {
   const { date, day } = puzzleDay(now);
   const picked = testSeed
-    ? pickQuestions(byLevel[level], isHongloumeng, 0, `test:${level}:${testSeed}`)
+    ? pickQuestions(
+        byLevel[level],
+        isHongloumeng,
+        0,
+        `test:${level}:${testSeed}`,
+      )
     : pickQuestions(byLevel[level], isHongloumeng, day, level);
-  return { date, questions: picked.map((q) => toPublic(q, level)) };
+  return { date, questions: picked.map(toPublic) };
 }
 
 export function getReveal(id: string): Reveal | null {

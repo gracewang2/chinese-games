@@ -27,9 +27,9 @@ export const strings = {
     play: "开始答题",
     intro: "每天十题，根据上下文填出空缺的诗句。每题有三次机会。",
     levels: {
-      easy: { name: "简单", description: "中小学课本里的诗词（提示篇名与作者）" },
-      medium: { name: "中等", description: "经典诗词（只提示作者）" },
-      hard: { name: "困难", description: "较少见的诗词（没有提示）" },
+      easy: { name: "简单", description: "中小学课本里的诗词" },
+      medium: { name: "中等", description: "经典诗词" },
+      hard: { name: "困难", description: "较少见的诗词" },
     },
     legend: {
       correct: "位置正确",
