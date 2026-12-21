@@ -1,9 +1,9 @@
-# Which poems are in the school curriculum. This decides what goes in 简单.
-#   [小学]  every line can be a 简单 question.
-#   [中学]  only the lines in famous-lines.txt are 简单; the rest are 中等.
-# Titles must match the poem files.
+# Which poems every line of which can be a question. Titles must match the poem files.
+#   [简单]  the recommended primary-school poems.
+#   [中等]  the other textbook poems. Their famous lines (famous-lines.txt) may still be 简单.
+# Other poems are 困难, apart from the lines famous-lines.txt lists.
 
-[小学]
+[简单]
 # The Ministry of Education's 75 recommended primary-school poems
 骆宾王：咏鹅
 孟浩然：春晓
@@ -49,6 +49,8 @@
 高鼎：村居
 袁枚：所见
 郑燮：竹石
+
+[中等]
 # Other poems in the 统编版 primary textbooks (compiled from general knowledge)
 佚名：画、迢迢牵牛星
 李白：夜宿山寺、独坐敬亭山
@@ -75,7 +77,6 @@
 辛弃疾：清平乐·村居、西江月·夜行黄沙道中
 纳兰性德：长相思·山一程
 
-[中学]
 # 初中 and 高中 textbooks (compiled from general knowledge)
 佚名：关雎、蒹葭、式微、子衿、静女、无衣、氓、采薇、十五从军征、木兰诗、庭中有奇树、涉江采芙蓉
 屈原：离骚（节选）

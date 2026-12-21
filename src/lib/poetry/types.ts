@@ -25,6 +25,8 @@ export type Question = {
   before: string;
   answer: string;
   after: string;
+  /** A famous line in 中等, which mixes them with ordinary lines. */
+  famous?: boolean;
 };
 
 /** What the browser gets before a question is finished: never the answer. */

@@ -27,8 +27,8 @@ export const strings = {
     play: "开始答题",
     intro: "每天十题，根据上下文填出空缺的诗句。每题有三次机会。",
     levels: {
-      easy: { name: "简单", description: "中小学课本里的诗词" },
-      medium: { name: "中等", description: "经典诗词" },
+      easy: { name: "简单", description: "家喻户晓的名句" },
+      medium: { name: "中等", description: "经典诗句" },
       hard: { name: "困难", description: "较少见的诗词" },
     },
     legend: {
@@ -60,7 +60,8 @@ export const strings = {
     description: "以成语尾字之音，接下一个成语",
     play: "开始接龙",
     intro: "用上一个成语最后一个字的读音，接一个新成语。同音即可，不论声调。",
-    prompt: (char: string, sound: string) => `请接「${char}」（${sound}）音开头的成语`,
+    prompt: (char: string, sound: string) =>
+      `请接「${char}」（${sound}）音开头的成语`,
     inputLabel: "请输入成语",
     score: (n: number) => `已接 ${n} 个`,
     hint: (left: number) => `提示（剩 ${left} 次）`,

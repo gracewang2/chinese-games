@@ -12,7 +12,9 @@ const data = JSON.parse(
 const poems = new Map(data.poems.map((p) => [p.id, p]));
 const isHongloumeng = (q) => poems.get(q.poem).author === "曹雪芹";
 const marks = (guess, answer) =>
-  markGuess(guess, answer).map((m) => m[0]).join("");
+  markGuess(guess, answer)
+    .map((m) => m[0])
+    .join("");
 
 test("marks characters, counting repeats", () => {
   assert.equal(marks("疑是地上霜", "疑是地上霜"), "ccccc");
@@ -40,16 +42,20 @@ for (const level of ["easy", "medium", "hard"]) {
       const set = pickQuestions(pool, isHongloumeng, day, level);
       assert.equal(set.length, 10);
       assert.equal(new Set(set.map((q) => q.poem)).size, 10);
-      assert.equal(
-        set.filter(isHongloumeng).length,
-        level === "easy" ? 0 : 1,
-      );
+      assert.equal(set.filter(isHongloumeng).length, level === "hard" ? 1 : 0);
       for (const q of set) {
-        if (lastSeen.has(q.id)) soonest = Math.min(soonest, day - lastSeen.get(q.id));
+        if (lastSeen.has(q.id))
+          soonest = Math.min(soonest, day - lastSeen.get(q.id));
         lastSeen.set(q.id, day);
       }
     }
-    console.log(level, "questions used", lastSeen.size, "soonest repeat (days)", soonest);
+    console.log(
+      level,
+      "questions used",
+      lastSeen.size,
+      "soonest repeat (days)",
+      soonest,
+    );
     assert.ok(soonest >= 20, `a question repeated after ${soonest} days`);
     const again = pickQuestions(pool, isHongloumeng, start, level);
     assert.deepEqual(again, pickQuestions(pool, isHongloumeng, start, level));

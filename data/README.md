@@ -11,9 +11,11 @@ Each game has its own folder here and in `scripts/`, with the same name as its f
 - `more-poems.txt`: more poems from 先秦 to 近代, so every period is represented.
 - `hongloumeng-poems.txt`: poems from 红楼梦, copied from Chinese Wikisource (public domain).
 - `curriculum-poems.txt`: textbook poems the other files lack.
-- `curriculum.txt`: which poems are in the school curriculum. Only these can be 简单.
-- `famous-lines.txt`: the most famous lines, for 简单 (curriculum poems) or 中等 (others).
-- `medium-poems.txt`: well-known downloaded poems for 中等. Other downloaded poems go in 困难.
+- `curriculum.txt`: poems every line of which is a question: the 75 recommended primary-school
+  poems for 简单, and the other textbook poems for 中等.
+- `famous-lines.txt`: famous lines from other poems. Lines marked ★ are household names and go in
+  简单; the rest go in 中等, where at least 4 of each day's 10 questions are famous lines.
+  Everything else is 困难.
 - `corrections.txt`: fixes for typos in the downloaded sources.
 - `excluded-lines.txt`: lines with doubtful wording, never used as answers.
 - `excluded-poems.txt`: poems left out because the source text is incomplete or doubtful.

@@ -62,7 +62,7 @@ function parseFamous(rows) {
   const poems = [];
   for (const row of rows) {
     if (row.startsWith("==")) {
-      const [title, author, dynasty, kind, pool = "medium"] = row.slice(2).split("|").map((s) => s.trim());
+      const [title, author, dynasty, kind, pool = "hard"] = row.slice(2).split("|").map((s) => s.trim());
       poems.push({ title, author, dynasty, kind, lines: [], pool });
     } else poems.at(-1).lines.push(row);
   }
@@ -182,29 +182,30 @@ export async function build() {
 
   const problems = [];
   const name = (poem) => `${poem.title} ${poem.author}`;
-  const curriculum = parseTitles(await dataRows("data/poetry/curriculum.txt"));
-  const { 小学: primary, 中学: secondary } = curriculum;
-  const wellKnown = parseTitles(await dataRows("data/poetry/medium-poems.txt")).all;
+  // Every line of these is 简单 or 中等; other poems are 困难 apart from their famous lines.
+  const { 简单: easy, 中等: medium } = parseTitles(await dataRows("data/poetry/curriculum.txt"));
   const names = new Set(poems.map(name));
-  for (const listed of [...primary, ...secondary, ...wellKnown])
+  for (const listed of [...easy, ...medium])
     if (!names.has(listed)) problems.push(`no poem called ${listed}`);
-  for (const poem of poems) {
-    if (primary.has(name(poem))) poem.pool = "easy";
-    else if (secondary.has(name(poem)) || wellKnown.has(name(poem))) poem.pool = "medium";
-  }
+  for (const poem of poems)
+    poem.pool = easy.has(name(poem)) ? "easy" : medium.has(name(poem)) ? "medium" : "hard";
 
   const famousLines = [];
   for (const row of await dataRows("data/poetry/famous-lines.txt")) {
+    const household = row.startsWith("★");
     const marked = row.match(/\[(.+)\]/)?.[1];
-    const text = row.replace(/[[\]]/g, "");
+    const text = row.replace(/[★[\]]/g, "");
     const matches = poems.filter((p) => p.lines.join("").includes(text));
     if (matches.length !== 1) {
       problems.push(`${text} is in ${matches.length} poems`);
       continue;
     }
     if (matches[0].pool === "easy") continue; // all of its lines are already used
-    const level = secondary.has(name(matches[0])) ? "easy" : "medium";
-    const made = ask(matches[0], level, split(text), (t) => !marked || t === marked);
+    const level = household ? "easy" : "medium";
+    // 中等 mixes these with ordinary lines, so they are marked to keep enough of them each day.
+    const made = ask(matches[0], level, split(text), (t) => !marked || t === marked).map((q) =>
+      level === "medium" ? { ...q, famous: true } : q,
+    );
     if (!made.length) problems.push(`${text} makes no question`);
     famousLines.push(...made);
   }
