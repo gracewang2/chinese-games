@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build:poems": "node scripts/build-poems.mjs",
+    "build:poetry": "node scripts/poetry/build.mjs",
+    "build:chengyu": "node scripts/chengyu/build.mjs",
     "test": "node --test --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/*.test.mjs"
   },
   "dependencies": {

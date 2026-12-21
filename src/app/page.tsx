@@ -21,6 +21,13 @@ export default function Home() {
           description={strings.poetry.description}
           status={strings.poetry.play}
         />
+        <GameCard
+          href="/chengyu"
+          seal={strings.chengyu.seal}
+          name={strings.chengyu.name}
+          description={strings.chengyu.description}
+          status={strings.chengyu.play}
+        />
       </section>
     </main>
   );

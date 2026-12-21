@@ -12,7 +12,7 @@ export function LevelPage({ level }: { level: Level }) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 py-6 sm:py-10">
       <Suspense
-        fallback={<p className="text-ink-soft">{strings.poetry.loading}</p>}
+        fallback={<p className="text-ink-soft">{strings.common.loading}</p>}
       >
         <PoetryGame level={level} />
       </Suspense>

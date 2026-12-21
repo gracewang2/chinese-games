@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { puzzleDay } from "../src/lib/daily.ts";
-import { nextStreak } from "../src/lib/poetry/progress.ts";
+import { nextStreak } from "../src/lib/storage.ts";
 import { markGuess, onlyHan, safeTitle } from "../src/lib/poetry/rules.ts";
 import { pickQuestions } from "../src/lib/poetry/schedule.ts";
 

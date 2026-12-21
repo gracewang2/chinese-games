@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { DailyLoader } from "@/components/daily-loader";
 import {
   type Answer,
   currentStreak,
@@ -17,79 +17,25 @@ import {
   MAX_GUESSES,
   type Reveal,
 } from "@/lib/poetry/types";
+import { request } from "@/lib/request";
 import { strings } from "@/lib/strings";
 import { FullPoem } from "./full-poem";
 import { Results } from "./results";
 import { GuessRow, Legend } from "./tiles";
 
-const text = strings.poetry;
+const text = { ...strings.common, ...strings.poetry };
 const primary =
   "rounded-sm bg-cinnabar px-6 py-3 text-lg text-paper-light disabled:opacity-50";
 
-async function request<T>(url: string, body?: unknown): Promise<T> {
-  const res = await fetch(
-    url,
-    body ? { method: "POST", body: JSON.stringify(body) } : undefined,
-  );
-  if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  return res.json();
-}
-
-/** Loads a set, then hands over to Game. A new key starts a new game. */
 export function PoetryGame({ level }: { level: Level }) {
-  const test = useSearchParams().get("test");
-  const router = useRouter();
-  const [attempt, setAttempt] = useState(0);
-  const key = `${level}:${test}:${attempt}`;
-  const [loaded, setLoaded] = useState<{ key: string; set?: DailySet }>();
-
-  useEffect(() => {
-    let stale = false;
-    const query = new URLSearchParams({ level, ...(test && { test }) });
-    request<DailySet>(`/api/poetry/daily?${query}`).then(
-      (set) => !stale && setLoaded({ key, set }),
-      () => !stale && setLoaded({ key }),
-    );
-    return () => {
-      stale = true;
-    };
-  }, [key, level, test]);
-
   return (
-    <div className="flex flex-col gap-6">
-      {test && (
-        <p className="flex items-center justify-between gap-4 rounded-sm border border-dashed border-line px-4 py-2 text-sm text-ink-soft">
-          {text.testMode}
-          <button
-            type="button"
-            className="text-cinnabar underline underline-offset-4"
-            onClick={() =>
-              router.replace(
-                `/poetry/${level}?test=${Math.random().toString(36).slice(2, 8)}`,
-              )
-            }
-          >
-            {text.newTestSet}
-          </button>
-        </p>
-      )}
-      {loaded?.key !== key ? (
-        <p className="text-ink-soft">{text.loading}</p>
-      ) : loaded.set ? (
-        <Game key={key} level={level} set={loaded.set} isTest={!!test} />
-      ) : (
-        <div role="alert" className="flex flex-col items-center gap-4">
-          <p>{text.loadError}</p>
-          <button
-            type="button"
-            className={primary}
-            onClick={() => setAttempt(attempt + 1)}
-          >
-            {text.retry}
-          </button>
-        </div>
-      )}
-    </div>
+    <DailyLoader<DailySet>
+      api={`/api/poetry/daily?level=${level}`}
+      path={`/poetry/${level}`}
+      newGame={text.newTestSet}
+    >
+      {(set, isTest) => <Game level={level} set={set} isTest={isTest} />}
+    </DailyLoader>
   );
 }
 

@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { ShareButton } from "@/components/share-button";
 import type { Answer } from "@/lib/poetry/progress";
 import type { Level } from "@/lib/poetry/types";
 import { strings } from "@/lib/strings";
 
-const text = strings.poetry;
+const text = { ...strings.common, ...strings.poetry };
 const emoji = (a: Answer) =>
   a.status === "solved" ? ["🟩", "🟨", "🟧"][a.guesses.length - 1] : "⬛";
 
@@ -21,7 +21,6 @@ export function Results({
   answers: Answer[];
   streak: number;
 }) {
-  const [copy, setCopy] = useState<"idle" | "done" | "failed">("idle");
   const score = answers.filter((a) => a.status === "solved").length;
   const row = answers.map(emoji).join("");
   const shareText = [
@@ -30,22 +29,6 @@ export function Results({
     row,
     `${window.location.origin}/poetry`,
   ].join("\n");
-
-  // Goes back to "copy" after a moment, so it's clear it can be used again.
-  useEffect(() => {
-    if (copy !== "done") return;
-    const timer = setTimeout(() => setCopy("idle"), 2000);
-    return () => clearTimeout(timer);
-  }, [copy]);
-
-  async function share() {
-    try {
-      await navigator.clipboard.writeText(shareText);
-      setCopy("done");
-    } catch {
-      setCopy("failed");
-    }
-  }
 
   return (
     <div className="flex flex-col items-center gap-5 text-center">
@@ -64,19 +47,7 @@ export function Results({
         {text.notSolved}
       </p>
       {streak > 0 && <p className="text-ink-soft">{text.streak(streak)}</p>}
-      <button
-        type="button"
-        onClick={share}
-        className="rounded-sm bg-cinnabar px-8 py-3 text-lg text-paper-light"
-      >
-        {copy === "done" ? text.copied : text.share}
-      </button>
-      {copy === "failed" && (
-        <div role="alert" className="text-sm">
-          <p>{text.copyError}</p>
-          <pre className="mt-2 font-serif select-all">{shareText}</pre>
-        </div>
-      )}
+      <ShareButton shareText={shareText} />
       <ol className="w-full divide-y divide-line border-y border-line text-left">
         {answers.map((a) => (
           <li key={a.id} className="flex justify-between gap-4 py-2.5">

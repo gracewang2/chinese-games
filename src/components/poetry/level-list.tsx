@@ -33,7 +33,7 @@ function getStatus() {
   const { date } = puzzleDay(new Date());
   const streak = currentStreak(date);
   return [
-    streak ? text.streak(streak) : "",
+    streak ? strings.common.streak(streak) : "",
     ...LEVELS.map((level) => levelStatus(date, level)),
   ].join("|");
 }

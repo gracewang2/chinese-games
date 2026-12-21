@@ -6,12 +6,12 @@ import { Converter } from "opencc-js/t2cn";
 const SOURCE =
   "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/";
 const toSimplified = Converter({ from: "t", to: "cn" });
-const root = new URL("../", import.meta.url);
+const root = new URL("../../", import.meta.url);
 const readText = async (path) =>
   (await readFile(new URL(path, root), "utf8")).split("\n").map((l) => l.trim());
 
 const dataRows = async (path) => (await readText(path)).filter((l) => l && l[0] !== "#");
-const corrections = new Map((await dataRows("data/corrections.txt")).map((l) => l.split(" → ")));
+const corrections = new Map((await dataRows("data/poetry/corrections.txt")).map((l) => l.split(" → ")));
 const authorNames = { 张佑: "张祜", 耿𣲗: "耿湋" };
 
 async function download(path) {
@@ -166,13 +166,13 @@ function ask(poem, level, phrases, allowed = () => true) {
 
 export async function build() {
   const famous = parseFamous([
-    ...(await dataRows("data/curriculum-poems.txt")),
-    ...(await dataRows("data/famous-poems.txt")),
-    ...(await dataRows("data/more-poems.txt")),
-    ...(await dataRows("data/hongloumeng-poems.txt")),
+    ...(await dataRows("data/poetry/curriculum-poems.txt")),
+    ...(await dataRows("data/poetry/famous-poems.txt")),
+    ...(await dataRows("data/poetry/more-poems.txt")),
+    ...(await dataRows("data/poetry/hongloumeng-poems.txt")),
   ]);
-  const excluded = new Set(await dataRows("data/excluded-lines.txt"));
-  const damaged = new Set(await dataRows("data/excluded-poems.txt"));
+  const excluded = new Set(await dataRows("data/poetry/excluded-lines.txt"));
+  const damaged = new Set(await dataRows("data/poetry/excluded-poems.txt"));
   const poems = dedupe([...famous, ...(await loadSources())]).filter(
     (p) => !damaged.has(`${p.title} ${p.author}`),
   );
@@ -182,9 +182,9 @@ export async function build() {
 
   const problems = [];
   const name = (poem) => `${poem.title} ${poem.author}`;
-  const curriculum = parseTitles(await dataRows("data/curriculum.txt"));
+  const curriculum = parseTitles(await dataRows("data/poetry/curriculum.txt"));
   const { 小学: primary, 中学: secondary } = curriculum;
-  const wellKnown = parseTitles(await dataRows("data/medium-poems.txt")).all;
+  const wellKnown = parseTitles(await dataRows("data/poetry/medium-poems.txt")).all;
   const names = new Set(poems.map(name));
   for (const listed of [...primary, ...secondary, ...wellKnown])
     if (!names.has(listed)) problems.push(`no poem called ${listed}`);
@@ -194,7 +194,7 @@ export async function build() {
   }
 
   const famousLines = [];
-  for (const row of await dataRows("data/famous-lines.txt")) {
+  for (const row of await dataRows("data/poetry/famous-lines.txt")) {
     const marked = row.match(/\[(.+)\]/)?.[1];
     const text = row.replace(/[[\]]/g, "");
     const matches = poems.filter((p) => p.lines.join("").includes(text));
