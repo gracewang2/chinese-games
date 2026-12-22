@@ -28,3 +28,30 @@
     "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
     STSong, SimSun, serif;
 }
+
+/* 猜明星: new hints and the answer fade up; the seal stamps down once. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(-8deg);
+  }
+}
+.anim-rise {
+  animation: rise 0.4s ease-out both;
+}
+.anim-stamp {
+  transform: rotate(-8deg);
+  animation: stamp 0.3s ease-in both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise,
+  .anim-stamp {
+    animation: none;
+  }
+}

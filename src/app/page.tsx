@@ -28,6 +28,13 @@ export default function Home() {
           description={strings.chengyu.description}
           status={strings.chengyu.play}
         />
+        <GameCard
+          href="/celebrity"
+          seal={strings.celebrity.seal}
+          name={strings.celebrity.name}
+          description={strings.celebrity.description}
+          status={strings.celebrity.play}
+        />
       </section>
     </main>
   );

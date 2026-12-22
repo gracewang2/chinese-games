@@ -48,3 +48,15 @@ and the usage counts are from [THUOCL](https://github.com/thunlp/THUOCL) (MIT Li
 THUNLP, Tsinghua University). Extra set
 phrases that players may use are from [jieba](https://github.com/fxsjy/jieba) (MIT License).
 All are downloaded at a fixed version.
+
+## 猜明星 (`celebrities/`)
+
+`npm run build:celebrity` makes `src/data/celebrities.json` from `celebrities.txt`. Each block is
+one person or group: a header `名字 | 其他可接受答案 | 地区 | 成名年代` and six hints, hardest first.
+Answers also match in Traditional characters, ignoring spaces, punctuation and case.
+
+- Only hint 6 may use characters from the name; the build lists hints 1–5 that do, to check by hand.
+- Hints 1–5 were checked against each person's Wikipedia article; hint 6 (nicknames, quotes) by
+  web search or by hand. The build refuses any hint still marked ⚠ (not yet fact-checked).
+- Everyone appears once per cycle (about 16 months). Hong Kong and Taiwan stars, and those famous
+  since 2010, tend to come earlier in each cycle, so they turn up about twice as often.

@@ -9,6 +9,7 @@
     "lint": "eslint",
     "build:poetry": "node scripts/poetry/build.mjs",
     "build:chengyu": "node scripts/chengyu/build.mjs",
+    "build:celebrity": "node scripts/celebrity/build.mjs",
     "test": "node --test --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/*.test.mjs"
   },
   "dependencies": {
