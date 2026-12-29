@@ -6,6 +6,8 @@ export type Step = {
   word: string;
   /** The sound of the last character, without its tone. */
   sound: string;
+  /** The whole 成语 with tone marks. Games saved earlier lack it at first. */
+  pinyin?: string;
   meaning: string;
   /** A sentence using it, for common ones only. */
   example?: string;
@@ -35,5 +37,5 @@ export type GiveUpResult = { options: Step[] };
 /** What the site currently says about a 成语, keyed by the 成语. */
 export type Descriptions = Record<
   string,
-  Pick<Step, "meaning" | "example" | "story" | "source">
+  Pick<Step, "pinyin" | "meaning" | "example" | "story" | "source">
 >;

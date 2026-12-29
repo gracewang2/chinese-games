@@ -7,6 +7,7 @@ import {
   followReferences,
 } from "../scripts/chengyu/text.mjs";
 import { createEngine, pickStart } from "../src/lib/chengyu/engine.ts";
+import { toPinyin } from "../src/lib/chengyu/pinyin.ts";
 import { randomFrom } from "../src/lib/random.ts";
 
 const data = JSON.parse(
@@ -190,4 +191,15 @@ test("common 成语 the site may say all have an example", () => {
       .map((e) => e.word),
     [],
   );
+});
+
+test("writes pinyin with tones that agrees with the linking sounds", () => {
+  const read = (word) => {
+    const { first, last } = get(word);
+    return toPinyin(word, first, last);
+  };
+  assert.equal(read("画龙点睛"), "huà lóng diǎn jīng");
+  assert.equal(read("朝三暮四"), "zhāo sān mù sì");
+  assert.equal(read("一言一行"), "yī yán yī xíng");
+  assert.equal(read("塞翁失马"), "sài wēng shī mǎ");
 });

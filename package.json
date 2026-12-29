@@ -15,6 +15,7 @@
   "dependencies": {
     "next": "16.5.3",
     "opencc-js": "^1.4.2",
+    "pinyin-pro": "^3.29.5",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -75,6 +75,7 @@ function Game({ daily, isTest }: { daily: DailyStart; isTest: boolean }) {
       return now
         ? {
             ...s,
+            pinyin: now.pinyin,
             meaning: now.meaning,
             example: now.example,
             source: now.source,

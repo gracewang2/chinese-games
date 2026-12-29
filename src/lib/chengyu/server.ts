@@ -4,6 +4,7 @@ import data from "@/data/chengyu.json";
 import { puzzleDay } from "@/lib/daily";
 import { randomFrom } from "@/lib/random";
 import { createEngine, type Entry, pickStart } from "./engine";
+import { toPinyin } from "./pinyin";
 import type {
   DailyStart,
   Descriptions,
@@ -19,6 +20,7 @@ const engine = createEngine(data.words, data);
 const toStep = (e: Entry, by: Step["by"]): Step => ({
   word: e.word,
   sound: e.last,
+  pinyin: toPinyin(e.word, e.first, e.last),
   meaning: e.meaning,
   ...(e.example && { example: e.example }),
   ...(e.source && { source: e.source }),
@@ -45,8 +47,8 @@ export const describe = (words: string[]): Descriptions =>
     words.flatMap((word) => {
       const e = engine.entries.get(word);
       if (!e) return [];
-      const { meaning, example, source, story } = toStep(e, "site");
-      return [[word, { meaning, example, source, story }]];
+      const { pinyin, meaning, example, source, story } = toStep(e, "site");
+      return [[word, { pinyin, meaning, example, source, story }]];
     }),
   );
 

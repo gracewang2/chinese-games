@@ -46,6 +46,11 @@ function Message({ step }: { step: Step }) {
           {chars.slice(0, -1).join("")}
           <span className="text-cinnabar">{chars.at(-1)}</span>
         </p>
+        {step.by === "site" && step.pinyin && (
+          <p lang="zh-Latn" className="text-sm text-ink-soft">
+            {step.pinyin}
+          </p>
+        )}
         {step.meaning && (
           <p className="mt-1 text-sm leading-relaxed text-ink-soft">
             {step.meaning}
